@@ -8,7 +8,6 @@
   "pivot",
   "lim1",
   "out_f",
-  "rest1",
   "museum1",
   "cta"
  ],
@@ -102,18 +101,6 @@
    "And the money goes straight to your bank."
   ],
   [
-   "rest1",
-   "We handle all of it,"
-  ],
-  [
-   "rest2",
-   "and we don't take any of it."
-  ],
-  [
-   "rest3",
-   "Not a penny from your sales."
-  ],
-  [
    "museum1",
    "Making got easier a long time ago."
   ],
@@ -123,7 +110,7 @@
   ],
   [
    "cta",
-   "Jumok. Try it free for thirty days."
+   "Jumok."
   ]
  ],
  "extra": {

@@ -58,12 +58,33 @@ def take(lines, name):
             g[p:q] = .3; g[p:p + f] = np.linspace(1, .3, f); g[q - f:q] = np.linspace(.3, 1, f)
     y = y * g; peak = np.abs(y).max()
     sf.write(wav, (y / peak * .89).astype(np.float32), sr)
+    # Cut by where the sound is, not by ElevenLabs' timings: those can be 0.2 s late, and a
+    # clip padded from them catches the start of the next word or clips its own first sound,
+    # which plays as a hiccup at every line. Each join is cut in the middle of the longest
+    # quiet stretch near it, and each clip is trimmed to its own first and last sound.
+    def letters(k):
+        a, b = spans[k]; idx = [n for n in range(a, b) if ch[n].isalnum()]
+        return min(st[n] for n in idx), max(en[n] for n in idx)
+    SE = [letters(k) for k, _ in lines]
+    fr = int(.01 * sr)
+    lev = 20 * np.log10(np.sqrt(np.mean(y[:len(y) // fr * fr].reshape(-1, fr) ** 2, 1)) / peak + 1e-9)
+    def boundary(e0, s1):
+        lo, hi = max(0, int((e0 - .15) * 100)), int((s1 + .1) * 100)
+        best = run = 0; bs = 0
+        for i, quiet in enumerate(lev[lo:hi] < -40):
+            run = run + 1 if quiet else 0
+            if run > best: best, bs = run, i - run + 1
+        if best >= 3: return (lo + bs + best / 2) / 100
+        return (lo + int(np.argmin(np.convolve(lev[lo:hi], np.ones(3) / 3, "same")))) / 100
+    B = [boundary(SE[i][1], SE[i + 1][0]) for i in range(len(lines) - 1)]
     out = {}
-    for k, _t in lines:
-        a, b = spans[k]; idx = [n for n in range(a, b) if not ch[n].isspace()]
-        s, e = min(st[n] for n in idx), max(en[n] for n in idx)
-        seg = y[max(0, int((s - .09) * sr)):int((e + .16) * sr)].copy(); n = int(.01 * sr)
-        seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
+    for n, (k, _t) in enumerate(lines):
+        lo = 0 if n == 0 else B[n - 1]; hi = len(y) / sr if n == len(lines) - 1 else B[n]
+        loud = np.nonzero(lev[int(lo * 100):int(hi * 100)] > -40)[0]
+        a = max(lo, lo + loud[0] / 100 - .04) if len(loud) else lo
+        b = min(hi, lo + loud[-1] / 100 + .1) if len(loud) else hi
+        seg = y[int(a * sr):int(b * sr)].copy(); f = int(.008 * sr)
+        seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
         out[k] = (seg / peak * .89).astype(np.float32), sr
     return out
 

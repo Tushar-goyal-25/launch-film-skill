@@ -31,7 +31,10 @@ matters most: **the whole script is read in one take.** Every line knows what ca
 and after, so the intonation carries across lines the way a person talks. The character
 timings that come back cut it into lines and soften the breaths between words, which
 otherwise sound heavy once music and effects sit under them. Soften, never mute: muting
-the gaps makes the voice drop in and out.
+the gaps makes the voice drop in and out. The script cuts by where the sound is,
+not by ElevenLabs' character times, which can be 0.2 s late: a clip padded from those
+times catches the start of the next word or loses its own first sound, and every line
+then starts with a hiccup.
 
 - Write the script first the way people talk (`references/script.md`). Ellipses and
   audio tags make the model breathe and act; commas and ordinary wording make it talk.

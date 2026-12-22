@@ -34,6 +34,13 @@ The short cut keeps 1, 2, one or two "then / now" pairs, the joke, 5, 6 (one lin
   what it does with real-looking (made-up) examples rather than a feature list.
 - **Facts must be true.** Check dates and claims for every archive picture.
 
+## No prices in a launch film
+
+A launch film sells the idea, not the plan. Leave out prices, fees, trials and percentages,
+spoken or on screen, and end on the name and the address. Prices change, date the film and
+turn the last frame into an advert. This includes prices on example UI in the film
+("Pay now", not "Pay £12").
+
 ## How many examples
 
 Three "then and now" pairs are enough, and the last should be the joke. The first two set

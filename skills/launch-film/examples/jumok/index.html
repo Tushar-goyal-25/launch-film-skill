@@ -327,7 +327,7 @@ function make(id, C) {
     if (id === 'limit') {
       svg = $(`<svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true"></svg>`);
       s.insertBefore(svg, P.lp);
-      const W4 = [['checkout', 'Pay £12'], ['calendar', 'Pick a time'], ['payments', 'Send money to'], ['mailinglist', 'Your email']];
+      const W4 = [['checkout', 'Pay now'], ['calendar', 'Pick a time'], ['payments', 'Send money to'], ['mailinglist', 'Your email']];
       W4.forEach(([t, h]) => { const w = $(`<div class="win"><div class="tb"><i></i><i></i><i></i><span>${t}.example</span></div><div class="bd"><div class="h">${h}</div><div class="ln" style="width:90%"></div><div class="ln" style="width:64%"></div><div class="ln" style="width:76%;height:5rem;border-radius:1.2rem;background:#1B1A18;opacity:.85"></div></div></div>`); s.appendChild(w); wins.push(w); });
       svg.innerHTML = W4.map(() => '<path fill="none" stroke="#1B1A18" stroke-width="2" stroke-dasharray="6 8" opacity=".5"/>').join('');
     }
@@ -463,11 +463,10 @@ function make(id, C) {
     const s = sceneEl('center');
     const m = $(`<div style="display:flex;align-items:center;gap:2.6rem">${markSvg(V ? 9 : 10)}${wordSvg(V ? 7.4 : 8.4)}</div>`);
     const u = $(`<div class="serif" style="font-size:${V ? 9 : 11}rem;margin-top:5rem">jumok.co</div>`);
-    const p = $(`<div class="label" style="margin-top:2.4rem;color:var(--ink)">30 days free, then £15 a month.</div>`);
     const cr = $(`<div class="a label" style="bottom:${V ? 300 : 40}px;left:6%;right:6%;font-size:2.2rem;line-height:1.5">Archive pictures and film: Library of Congress and Wikimedia Commons, public domain. Photos: CC0.<br>${MUSIC_CREDIT}</div>`);
-    s.append(m, u, p, cr);
+    s.append(m, u, cr);
     return { s, draw(lt) {
-      show(m, lt, .3, { dur: 1 }); show(u, lt, .9, { dur: .9 }); show(p, lt, 1.4, { dur: .9 });
+      show(m, lt, .3, { dur: 1 }); show(u, lt, .9, { dur: .9 });
       cr.style.opacity = eo(seg(lt, 1.8, 2.6)) * .8;
     } };
   }
