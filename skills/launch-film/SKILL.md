@@ -48,6 +48,9 @@ Chatterbox voice too (about 3 GB). Needs ffmpeg and Node with Playwright.
    Scene lengths come from the voice, never the other way round.
 5. **Composition.** Build `index.html` with `render(t)`. Start from the example and
    replace the content. Read `references/composition.md`.
+   For a Reel: montages of short archive clips (`scripts/clips.py`), cuts and small
+   pushes on the music (`STEM=1 scripts/mix.py`, then `scripts/beats.py`) and a constant
+   camera. See "Motion for Reels" in references/composition.md.
 6. **Check stills** before any video: `node scripts/render.cjs <film> vertical full stills 2,8,15,...`
    at every scene change and every cue. Look at each one.
 7. **Sound.** `render.cjs <film> vertical <cut> sfx > out/sfx-<cut>.json`, then
@@ -56,7 +59,8 @@ Chatterbox voice too (about 3 GB). Needs ffmpeg and Node with Playwright.
 8. **Render and finish.** `render.cjs <film> <fmt> <cut> video`, then
    `finish.sh <film> <fmt> <cut>` (bakes the poster over frame 0 and adds sound).
    Four renders can run in parallel.
-9. **Check the films.** `scripts/sheet.sh <video> 5` for a contact sheet. Check the
+9. **Check the films.** `scripts/sheet.sh <video> 5` for a contact sheet, and
+   `scripts/motion.py <video>` for how much of it holds still (under 20% for a Reel). Check the
    loudness is near -16 LUFS. Send the person the videos and say what you could
    not check (you cannot hear the mix).
 

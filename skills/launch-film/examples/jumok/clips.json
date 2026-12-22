@@ -1,0 +1,42 @@
+{
+ "m_sculpt": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00052537/00052537.mp4",
+  "start": 612.0,
+  "dur": 4.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_busts": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00052537/00052537.mp4",
+  "start": 410.0,
+  "dur": 4.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_market": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01194385/01194385.mp4",
+  "start": 14.0,
+  "dur": 3.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_market2": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01194385/01194385.mp4",
+  "start": 49.0,
+  "dur": 3.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_store": {
+  "src": "media/editor.mp4",
+  "start": 0.0,
+  "dur": 8.5,
+  "fps": 15,
+  "crop": "crop=536:862:521:138",
+  "note": "Jumok's own screen recording of the store editor; the crop is the phone preview."
+ },
+ "_credits": {
+  "00052537": "The Sculptor's Nightmare, American Mutoscope & Biograph, 1908. Library of Congress, public domain.",
+  "01194385": "New York City 'Ghetto' Fish Market, American Mutoscope & Biograph, 1903. Library of Congress, public domain."
+ }
+}

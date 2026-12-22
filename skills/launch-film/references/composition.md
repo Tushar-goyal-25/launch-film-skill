@@ -34,9 +34,42 @@ when a line gets longer the picture follows it. Helpers in the example: `seg(t, 
 
 ## Transitions
 
-Fade out to the paper colour, then fade the next scene in ("dip through the paper").
-In the example: the outgoing scene fades over the first 55% of the 0.5 s overlap and
-the incoming one starts at 40%, so two busy frames are never on screen at once.
+Two styles are in the example.
+
+- **Push (default for Reels).** The incoming scene rises 5% and fades in over 0.32 s;
+  the outgoing one lifts 4% and fades over 0.22 s. Quick enough for a Reel, and never
+  two busy frames at full strength at once.
+- **Dip through the paper (slower, for a calm 16:9 cut).** Fade out to the paper colour,
+  then fade the next scene in: the outgoing scene fades over the first 55% of a 0.5 s
+  overlap and the incoming one starts at 40%.
+
+## Motion for Reels
+
+A Reel that holds still loses people. Measure it with `scripts/motion.py` (share of
+frames where nothing moves, number of cuts, and where the still stretches are) and aim
+for under 20% still. What moved the Jumok reel from 49% still to 18% without making it
+loud:
+
+1. **Montages of real moving footage, one subject each.** Where the script says
+   something general ("people have always made things", "selling never got easy"), cut
+   between moments of ONE film instead of holding one picture: the busts forming in The
+   Sculptor's Nightmare, then the fish market. Pace comes from the cuts, not from more
+   examples: a first try that cut between five different films read as "too many
+   examples again", the same note the script got when it listed six inventions. `scripts/clips.py` cuts each clip into a
+   frame sequence; `montagePiece()` in the example plays them in one frame, one shot at a
+   time, with its own slow push and drift per shot and the plaque updating to match.
+   About 0.9 s a shot, 1 s for crowds. Skip the reel's title cards.
+2. **Cuts on the music.** `scripts/beats.py` finds onsets in the placed music stem
+   (`STEM=1 mix.py`) and writes `beats.js`. `cutsFor(sceneStart, a, b, n)` spreads n
+   cuts over a scene and snaps each to an onset within 0.25 s. Beats differ per music
+   version, so render each version on its own.
+3. **A small push on strong beats.** `punch(t)` decays over about half a second; the
+   example scales each scene by 1.6% of it. Scale only: no flash, no shake, no colour.
+4. **A constant camera.** Every scene creeps in by about 7% over its length, and the
+   then-and-now pictures and outcome photos push and drift harder (12% and a side
+   drift). Screen recordings and product UI move gently (4%), or they read as wobbly.
+5. **Show the product moving.** The reveal cuts between looks of a real screen
+   recording of the editor, on the beat, in a phone-shaped frame.
 
 ## Checking
 

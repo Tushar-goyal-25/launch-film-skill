@@ -1,6 +1,7 @@
 """Music + voice-over + sound effects.
 
 usage: python mix.py <film_dir> <cut> [version]  ->  <film_dir>/out/audio-<cut>[-<version>].wav
+       STEM=1 python mix.py ...  ->  the music alone (…-stem.wav), for scripts/beats.py
 
 film.json "music" is one music config, or {"default": name, "versions": {name: config, ...}}
 to make several versions of the same film. A config:
@@ -84,6 +85,12 @@ if R is not None:
     key = f"volume='if(between(t,{R - 1.5:.2f},{R + 4:.2f}),0.8,1)':eval=frame"
 graph = (music + ";" + vo + f";[vo]asplit=2[vk][vo2];[vk]{key}[vo1];"
          f"[mus][vo1]sidechaincompress=threshold=0.05:ratio=2.5:attack=70:release=1300:makeup=1,{lift}[duck]")
+if os.environ.get("STEM"):   # the music alone, placed and ducked as in the film: input for scripts/beats.py
+    os.makedirs(os.path.join(film, "out"), exist_ok=True)
+    stem = os.path.join(film, "out", f"audio-{cut}" + (f"-{ver}" if "versions" in MU else "") + "-stem.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", graph + ";[vo2]anullsink;[duck]anull[out]",
+                    "-map", "[out]", "-ar", "48000", stem], check=True)
+    sys.exit(print("stem", stem))
 sfx = os.path.join(film, f"out/sfx-{cut}.wav")
 if os.path.exists(sfx):
     ins += ["-i", sfx]
