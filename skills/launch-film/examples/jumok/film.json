@@ -1,0 +1,56 @@
+{
+ "slug": "jumok-film",
+ "title": "Jumok launch film",
+ "spacing": {
+  "gap": 0.68,
+  "tail": 0.72
+ },
+ "music": {
+  "file": "music/peer-gynt-1919.mp3",
+  "swell_at": 75.0,
+  "swell_scene": "reveal",
+  "seam_after": 8.6,
+  "restart_at": 3.0,
+  "crossfade": 3.0,
+  "clean": "highpass=f=70,lowpass=f=7200,afftdn=nr=14:nf=-42",
+  "volume": 0.9
+ },
+ "poster": {
+  "cut": "full",
+  "t": 70
+ },
+ "cuts": {
+  "full": [
+   ["open", [["open", 1.0]], 1.0],
+   ["thesis", [["thesis", 0.4]], 1.1],
+   ["b:photo", [["photo1", 0.5], ["photo2", 1.0]], 0.9],
+   ["b:film", [["film1", 0.5], ["film2", 1.0]], 0.9],
+   ["b:music", [["music1", 0.4], ["music2", 0.9]], 0.9],
+   ["b:write", [["write1", 0.4], ["write2", 0.9]], 0.9],
+   ["b:hair", [["hair1", 0.4], ["hair2", 0.9], ["hair3", 0.35]], 1.0],
+   ["pivot", [["pivot", 0.6]], 1.2],
+   ["incumbent", [["inc1", 0.4], ["inc2", 0.5], ["inc3", 0.45], ["inc4", 0.45]], 1.0],
+   ["limit", [["lim1", 0.3], ["lim2", 0.9], ["lim3", 0.5], ["lim4", 1.4]], 1.0],
+   ["until", [["until", 0.5]], 1.0],
+   ["reveal", [["reveal", 0.9]], 1.4],
+   ["outcome", [["out_f", 0.5], ["pay", 1.6]], 1.0],
+   ["restraint", [["rest1", 0.4], ["rest2", 0.3], ["rest3", 1.1]], 1.0],
+   ["museum", [["museum1", 3.0], ["museum2", 0.4]], 1.6],
+   ["cta", [["cta", 0.8]], 3.0]
+  ],
+  "short": [
+   ["open", [["open", 0.6], ["thesis", 0.3]], 0.8],
+   ["b:photo", [["photo1", 0.3], ["photo2", 0.7]], 0.6],
+   ["b:hair", [["hair1", 0.3], ["hair2", 0.6], ["hair3", 0.3]], 0.8],
+   ["pivot", [["pivot", 0.4]], 0.9],
+   ["incumbent", [["inc1", 0.3]], 1.8],
+   ["limit", [["lim4", 1.2]], 0.8],
+   ["until", [["until", 0.4]], 0.8],
+   ["reveal", [["reveal", 0.7]], 1.0],
+   ["outcome", [["out_s", 0.4]], 1.0],
+   ["restraint", [["rest1", 0.3], ["rest2", 0.25], ["rest3", 0.9]], 0.7],
+   ["museum", [["museum1", 1.6], ["museum2", 0.3]], 1.1],
+   ["cta", [["cta", 0.6]], 2.2]
+  ]
+ }
+}

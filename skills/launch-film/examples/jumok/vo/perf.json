@@ -1,0 +1,415 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "note": "Each line is a list of [phrase, speed, pause_after_s, gain]. Breaks, held pauses and slower last words carry the feeling.",
+ "lines": {
+  "open": [
+   [
+    "People have always",
+    0.86,
+    0.22,
+    1.0
+   ],
+   [
+    "made things.",
+    0.78,
+    0,
+    1.0
+   ]
+  ],
+  "thesis": [
+   [
+    "And making them",
+    0.88,
+    0.12,
+    1.0
+   ],
+   [
+    "got easier.",
+    0.8,
+    0,
+    1.0
+   ]
+  ],
+  "photo1": [
+   [
+    "The first photograph",
+    0.9,
+    0.14,
+    1.0
+   ],
+   [
+    "took eight hours.",
+    0.78,
+    0,
+    1.0
+   ]
+  ],
+  "photo2": [
+   [
+    "Now?",
+    0.86,
+    0.26,
+    1.0
+   ],
+   [
+    "It takes a tap.",
+    0.98,
+    0,
+    1.0
+   ]
+  ],
+  "film1": [
+   [
+    "Moving pictures",
+    0.9,
+    0.12,
+    1.0
+   ],
+   [
+    "took twelve cameras.",
+    0.82,
+    0,
+    1.0
+   ]
+  ],
+  "film2": [
+   [
+    "Now it takes one.",
+    0.95,
+    0,
+    1.0
+   ]
+  ],
+  "music1": [
+   [
+    "Recording sound",
+    0.9,
+    0.1,
+    1.0
+   ],
+   [
+    "took a whole lab.",
+    0.82,
+    0,
+    1.0
+   ]
+  ],
+  "music2": [
+   [
+    "Now it takes",
+    0.97,
+    0.06,
+    1.0
+   ],
+   [
+    "a bedroom.",
+    0.88,
+    0,
+    1.0
+   ]
+  ],
+  "write1": [
+   [
+    "Publishing",
+    0.88,
+    0.14,
+    1.0
+   ],
+   [
+    "took a printing press.",
+    0.85,
+    0,
+    1.0
+   ]
+  ],
+  "write2": [
+   [
+    "Now it takes a post.",
+    0.98,
+    0,
+    1.0
+   ]
+  ],
+  "hair1": [
+   [
+    "Haircuts",
+    0.9,
+    0.08,
+    1.0
+   ],
+   [
+    "took scissors.",
+    0.88,
+    0,
+    1.0
+   ]
+  ],
+  "hair2": [
+   [
+    "They still do.",
+    0.76,
+    0,
+    0.95
+   ]
+  ],
+  "hair3": [
+   [
+    "Some things",
+    0.88,
+    0.08,
+    1.0
+   ],
+   [
+    "were already perfect.",
+    0.84,
+    0,
+    1.0
+   ]
+  ],
+  "pivot": [
+   [
+    "But selling what you make?",
+    0.84,
+    0.5,
+    1.0
+   ],
+   [
+    "That never got easy.",
+    0.76,
+    0,
+    0.9
+   ]
+  ],
+  "inc1": [
+   [
+    "Sure,",
+    0.88,
+    0.22,
+    1.0
+   ],
+   [
+    "the link in your bio got better.",
+    0.94,
+    0,
+    1.0
+   ]
+  ],
+  "inc2": [
+   [
+    "A list.",
+    0.92,
+    0,
+    1.0
+   ]
+  ],
+  "inc3": [
+   [
+    "Then a page.",
+    0.92,
+    0,
+    1.0
+   ]
+  ],
+  "inc4": [
+   [
+    "Then your colours!",
+    0.94,
+    0,
+    1.0
+   ]
+  ],
+  "lim1": [
+   [
+    "But it still only points",
+    0.9,
+    0.06,
+    1.0
+   ],
+   [
+    "somewhere else.",
+    0.8,
+    0,
+    0.95
+   ]
+  ],
+  "lim2": [
+   [
+    "A checkout here.",
+    0.97,
+    0,
+    1.0
+   ]
+  ],
+  "lim3": [
+   [
+    "A calendar there.",
+    0.97,
+    0,
+    1.0
+   ]
+  ],
+  "lim4": [
+   [
+    "And with every extra step,",
+    0.86,
+    0.34,
+    1.0
+   ],
+   [
+    "someone leaves.",
+    0.74,
+    0,
+    0.9
+   ]
+  ],
+  "until": [
+   [
+    "Until now.",
+    0.7,
+    0,
+    0.88
+   ]
+  ],
+  "reveal": [
+   [
+    "Jumok.",
+    0.8,
+    0.42,
+    1.0
+   ],
+   [
+    "One link,",
+    0.86,
+    0.12,
+    1.0
+   ],
+   [
+    "that is the shop.",
+    0.82,
+    0,
+    1.0
+   ]
+  ],
+  "out_f": [
+   [
+    "Downloads, bookings, classes and memberships,",
+    0.98,
+    0.16,
+    1.0
+   ],
+   [
+    "sold right where people find you.",
+    0.9,
+    0,
+    1.0
+   ]
+  ],
+  "out_s": [
+   [
+    "Downloads, bookings and classes,",
+    0.98,
+    0.16,
+    1.0
+   ],
+   [
+    "sold right where people find you.",
+    0.9,
+    0,
+    1.0
+   ]
+  ],
+  "pay": [
+   [
+    "And paid",
+    0.9,
+    0.06,
+    1.0
+   ],
+   [
+    "straight to your bank.",
+    0.9,
+    0,
+    1.0
+   ]
+  ],
+  "rest1": [
+   [
+    "All of it, handled.",
+    0.86,
+    0,
+    1.0
+   ]
+  ],
+  "rest2": [
+   [
+    "None of it, taken.",
+    0.82,
+    0,
+    1.0
+   ]
+  ],
+  "rest3": [
+   [
+    "We take nothing",
+    0.84,
+    0.1,
+    1.0
+   ],
+   [
+    "from your sales.",
+    0.86,
+    0,
+    1.0
+   ]
+  ],
+  "museum1": [
+   [
+    "Making got easier",
+    0.86,
+    0.08,
+    1.0
+   ],
+   [
+    "years ago.",
+    0.8,
+    0,
+    1.0
+   ]
+  ],
+  "museum2": [
+   [
+    "Selling gets easier",
+    0.86,
+    0.1,
+    1.0
+   ],
+   [
+    "today.",
+    0.76,
+    0,
+    1.0
+   ]
+  ],
+  "cta": [
+   [
+    "Jumok.",
+    0.82,
+    0.44,
+    1.0
+   ],
+   [
+    "Try it free for thirty days.",
+    0.9,
+    0,
+    1.0
+   ]
+  ]
+ },
+ "subs": {
+  "inc4": "Then your colours.",
+  "reveal": "Jumok. One link that is the shop.",
+  "rest1": "All of it handled.",
+  "rest2": "None of it taken."
+ }
+}
