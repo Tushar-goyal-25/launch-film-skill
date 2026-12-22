@@ -413,10 +413,10 @@ function make(id, C) {
   }
   if (id === 'restraint') {
     const s = sceneEl('center');
-    const a = $(`<div class="serif xl">All of it handled.</div>`);
-    const b = $(`<div class="serif it xl" style="margin-top:1rem">None of it taken.</div>`);
+    const a = $(`<div class="serif xl">We handle all of it,</div>`);
+    const b = $(`<div class="serif it xl" style="margin-top:1rem">and take none of it.</div>`);
     const z = $(`<div class="a serif" style="left:0;right:0;text-align:center;font-size:${V ? 40 : 34}rem;line-height:.8;letter-spacing:-0.04em">0%</div>`);
-    const c = $(`<div class="a" style="left:0;right:0;text-align:center"><div class="serif cap">We take nothing from your sales.</div><div class="label" style="margin-top:1.8rem">£15 a month, flat.</div></div>`);
+    const c = $(`<div class="a" style="left:0;right:0;text-align:center"><div class="serif cap">Not a penny from your sales.</div><div class="label" style="margin-top:1.8rem">£15 a month, flat.</div></div>`);
     s.append(a, b, z, c);
     return { s, draw(lt) {
       const swap = cue('rest3') - .5;
@@ -432,22 +432,22 @@ function make(id, C) {
     const s = sceneEl();
     const world = $(`<div style="position:absolute;inset:0"></div>`); s.appendChild(world);
     const items = [
-      ['img/niepce.jpg', 'Photography, 1827'], [(SEQ.horse || [''])[5], 'Film, 1878'], ['img/edison.jpg', 'Sound, 1878'],
-      ['img/printer.jpg', 'Printing, 1568'], ['img/barber-old.jpg', 'Haircuts, 1861'], ['cap/store-full.jpg', 'Selling, now'],
+      ['img/niepce.jpg', 'Photography, 1827'], [(SEQ.horse || [''])[5], 'Film, 1878'],
+      ['img/barber-old.jpg', 'Haircuts, 1861'], ['cap/store-full.jpg', 'Selling, now'],
     ];
-    const fw = V ? 300 : 250, fh = fw * 1.25, gap = V ? 70 : 48, cols = V ? 2 : 6, rows = V ? 3 : 1;
+    const fw = V ? 330 : 290, fh = fw * 1.25, gap = V ? 80 : 70, cols = V ? 2 : items.length, rows = Math.ceil(items.length / cols);
     const gx = (W - (cols * fw + (cols - 1) * gap)) / 2, gy = 230;
     const frames = items.map(([src, lab], i) => {
       const x = gx + (i % cols) * (fw + gap), y = gy + Math.floor(i / cols) * (fh + 120);
       world.appendChild($(`<div class="light" style="left:${x - fw * .5}px;top:${y - fh * .55}px;width:${fw * 2}px;height:${fh * 1.4}px"></div>`));
-      world.appendChild($(`<div class="frame" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px;padding:1.8rem;border-width:.8rem"><div class="in"><img src="${src}" alt="" style="${i === 5 ? 'object-position:50% 0' : ''}"></div></div>`));
+      world.appendChild($(`<div class="frame" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px;padding:1.8rem;border-width:.8rem"><div class="in"><img src="${src}" alt="" style="${i === items.length - 1 ? 'object-position:50% 0' : ''}"></div></div>`));
       world.appendChild($(`<div class="plaque" style="left:${x - 30}px;top:${y + fh + 20}px;width:${fw + 60}px"><span style="font-size:2.4rem">${lab}</span></div>`));
       return { x, y };
     });
-    const t1 = $(`<div class="a serif cap" style="left:0;right:0;text-align:center">Making got easier years ago.</div>`);
-    const t2 = $(`<div class="a serif it cap" style="left:0;right:0;text-align:center">Selling gets easier today.</div>`);
+    const t1 = $(`<div class="a serif cap" style="left:0;right:0;text-align:center">Making got easier a long time ago.</div>`);
+    const t2 = $(`<div class="a serif it cap" style="left:0;right:0;text-align:center">Today, selling does too.</div>`);
     s.append(t1, t2);
-    const sel = frames[5];
+    const sel = frames[frames.length - 1];
     return { s, draw(lt) {
       const p = eio(seg(lt, .2, cue('museum1') + .2));
       const fx = sel.x + fw / 2, fy = sel.y + fh / 2;

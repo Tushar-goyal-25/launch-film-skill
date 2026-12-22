@@ -34,6 +34,36 @@ The short cut keeps 1, 2, one or two "then / now" pairs, the joke, 5, 6 (one lin
   what it does with real-looking (made-up) examples rather than a feature list.
 - **Facts must be true.** Check dates and claims for every archive picture.
 
+## How many examples
+
+Three "then and now" pairs are enough, and the last should be the joke. The first two set
+the pattern, the third breaks it. Five feels like a list and the viewer is waiting for the
+point by the fourth. The Jumok film went from five to three (photograph, film, haircuts).
+
+## Write it the way people talk
+
+The lines are heard, not read. A script made of short sentences that each end on a full
+stop makes any voice, human or generated, stop and restart after every line, and it sounds
+read. Before voicing, go through every line out loud:
+
+- **Let lines run into the next.** End a line on a comma when the thought continues
+  ("People have always made things, / and making them just kept getting easier."). Save
+  full stops for where a person would actually stop.
+- **No three dramatic fragments in a row.** One short line for weight is fine ("They still
+  do."). A run of them ("Now? It takes a tap." "All of it, handled. None of it, taken.") is a
+  tell. Turn some into ordinary sentences ("We handle all of it, and take none of it.").
+- **Use the words people use.** Contractions, "really", "just", "a bit", "over here".
+  "That never really got easy" is spoken; "That never got easy" is a slogan.
+- **Trail into the turn.** The line before the reveal can hang ("and with every extra step,
+  someone leaves...") so "until now" finishes it instead of starting a new thought.
+- **Vary the length.** Real speech alternates short and long; generated scripts sit at an
+  even middle length.
+- **No setup-punchline pairs, no "it's not X, it's Y", no rhetorical questions as hooks.**
+  One honest question at the turn is fine when the person asked for it.
+- **Never add a fact while rewording.** Opinions and emphasis can be added; numbers,
+  names and claims can only come from the person.
+- On-screen title cards that repeat a line must change with it.
+
 ## Picking the "then" pictures
 
 Choose the actual first or most famous early example of the thing the line names,

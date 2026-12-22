@@ -1,0 +1,136 @@
+{
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill (ElevenLabs premade: old, wise, American)",
+ "model": "eleven_v4",
+ "stability": 0.5,
+ "breaks": [
+  "photo1",
+  "pivot",
+  "lim1",
+  "out_f",
+  "rest1",
+  "museum1",
+  "cta"
+ ],
+ "lines": [
+  [
+   "open",
+   "People have always made things,"
+  ],
+  [
+   "thesis",
+   "and making them just kept getting easier."
+  ],
+  [
+   "photo1",
+   "The first photograph took eight hours."
+  ],
+  [
+   "photo2",
+   "Now it takes a tap."
+  ],
+  [
+   "film1",
+   "Moving pictures took twelve cameras."
+  ],
+  [
+   "film2",
+   "Now you only need one."
+  ],
+  [
+   "hair1",
+   "Haircuts took scissors."
+  ],
+  [
+   "hair2",
+   "[deadpan] They still do."
+  ],
+  [
+   "hair3",
+   "Some things were perfect the first time."
+  ],
+  [
+   "pivot",
+   "But selling what you make? That never really got easy."
+  ],
+  [
+   "inc1",
+   "Sure, the link in your bio got a bit better."
+  ],
+  [
+   "inc2",
+   "First a list,"
+  ],
+  [
+   "inc3",
+   "then a page,"
+  ],
+  [
+   "inc4",
+   "then you got to pick your colours."
+  ],
+  [
+   "lim1",
+   "But it still just sends people somewhere else."
+  ],
+  [
+   "lim2",
+   "A checkout over here,"
+  ],
+  [
+   "lim3",
+   "a calendar over there,"
+  ],
+  [
+   "lim4",
+   "and with every extra step, someone leaves..."
+  ],
+  [
+   "until",
+   "until now."
+  ],
+  [
+   "reveal",
+   "This is Jumok. One link that is the shop."
+  ],
+  [
+   "out_f",
+   "Downloads, bookings, classes, memberships, all sold right where people already find you."
+  ],
+  [
+   "pay",
+   "And the money goes straight to your bank."
+  ],
+  [
+   "rest1",
+   "We handle all of it,"
+  ],
+  [
+   "rest2",
+   "and we don't take any of it."
+  ],
+  [
+   "rest3",
+   "Not a penny from your sales."
+  ],
+  [
+   "museum1",
+   "Making got easier a long time ago."
+  ],
+  [
+   "museum2",
+   "Today, selling does too."
+  ],
+  [
+   "cta",
+   "Jumok. Try it free for thirty days."
+  ]
+ ],
+ "extra": {
+  "out_s": {
+   "text": "Downloads, bookings and classes, all sold right where people already find you.",
+   "after": "reveal",
+   "before": "pay"
+  }
+ }
+}

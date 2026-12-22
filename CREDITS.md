@@ -14,10 +14,12 @@ material. If you want a 20-second launch video, use brag.
 ## Tools
 
 - Kokoro TTS (hexgrad/Kokoro-82M, Apache 2.0), run through kokoro-onnx by thewh1teagle (MIT).
+- ElevenLabs text-to-speech (eleven_v4) for the narration, following ElevenLabs' official
+  agent skill (github.com/elevenlabs/skills, MIT). The Jumok film's narrator is ElevenLabs'
+  premade voice "Bill", used under a paid plan.
 - Chatterbox TTS by Resemble AI (MIT), for the more expressive voice. Every take is checked
   with OpenAI Whisper (base.en, MIT) through Hugging Face Transformers (Apache 2.0).
-- The Jumok narrator is synthetic: Chatterbox speaking in the timbre of Kokoro's `am_onyx`
-  voice lowered two semitones. No real person's voice was cloned.
+- No real person's voice was cloned for any version of the Jumok film.
 - ffmpeg, Playwright and Chromium.
 
 ## Style reference

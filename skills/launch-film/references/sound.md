@@ -22,6 +22,33 @@ a list of phrases, each `[text, speed, pause_after_s, gain]`:
 - Kokoro voices: `af_heart` (warm, default), `af_bella`, `bf_emma` (British), `am_michael`,
   `bm_george`. Generate the same line in two or three and pick by ear when you can.
 
+## ElevenLabs: a real narrator (best)
+
+When the film must sound presented rather than generated, use `scripts/el_narrate.py`
+(ElevenLabs, a paid plan for commercial use; it follows ElevenLabs' official text-to-speech
+skill, github.com/elevenlabs/skills). It differs from the per-line scripts in one way that
+matters most: **the whole script is read in one take.** Every line knows what came before
+and after, so the intonation carries across lines the way a person talks. The character
+timings that come back cut it into lines and soften the breaths between words, which
+otherwise sound heavy once music and effects sit under them. Soften, never mute: muting
+the gaps makes the voice drop in and out.
+
+- Write the script first the way people talk (`references/script.md`). Ellipses and
+  audio tags make the model breathe and act; commas and ordinary wording make it talk.
+- Pick a voice from the premade list (`GET /v2/voices?category=premade`) or the Voice
+  Library. Documentary narration: Bill (old, wise, American), Brian (deep, resonant),
+  George (British storyteller). Skip any library voice styled on a real, famous narrator.
+- Send the person the whole read (`vo/take-clean.wav`) before rendering; it takes a minute
+  to remake and the film takes half an hour.
+- Starter plan output is MP3 at 128 kbps; 192 kbps needs Creator.
+- Keep spacing tight (`timing.py` gap about 0.6): long gaps between lines undo the flow.
+- A joke needs a beat and a flat read. Put an audio tag on the punchline line
+  (`"[deadpan] They still do."`) and give it a longer gap in `film.json` (about 1.5 s)
+  so the picture lands before the words do.
+- Duck the music gently (ratio about 2.5, slow release) and set the bed lower instead.
+  Hard, fast ducking pumps the music down on every word and sounds like the audio is
+  dropping out.
+
 ## Chatterbox: more feeling
 
 When Kokoro still sounds read, use `scripts/vo_cb.py` (open source, Resemble AI). It takes

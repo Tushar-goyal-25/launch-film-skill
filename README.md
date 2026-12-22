@@ -2,8 +2,8 @@
 
 A Claude Code skill that makes manifesto-style launch films. Real public-domain archive
 pictures and early film argue one idea; today's phone answers each one; the product is
-the last step. The voice-over is performed phrase by phrase (Kokoro, or Chatterbox for more
-feeling, every take checked by Whisper), the music is a public-domain recording timed so
+the last step. The script is reworded the way people talk and read as one continuous take by an
+ElevenLabs narrator (or, free, Kokoro or Chatterbox, every take checked by Whisper), the music is a public-domain recording timed so
 its swell builds into the reveal, faint synthesised pops and slides follow what moves on
 screen, and every film comes out in a short and a full cut, in 9:16 and 16:9, in as many
 music versions as you like.

@@ -2,8 +2,8 @@
  "slug": "jumok-film",
  "title": "Jumok launch film",
  "spacing": {
-  "gap": 0.9,
-  "tail": 0.9
+  "gap": 0.6,
+  "tail": 0.7
  },
  "music": {
   "default": "brahms",
@@ -12,7 +12,7 @@
     "file": "music/brahms-symphony-1-finale-excerpt.m4a",
     "swell_at": 80.35,
     "swell_scene": "reveal",
-    "volume_db": -2,
+    "volume_db": -4,
     "credit": "Brahms, Symphony No. 1, finale (excerpt from 0:40). Czech National Symphony Orchestra, Musopen Kickstarter Project, public domain."
    },
    "morning": {
@@ -20,7 +20,7 @@
     "swell_at": 47.15,
     "swell_scene": "reveal",
     "loop_from": 3,
-    "volume_db": -3,
+    "volume_db": -5,
     "credit": "Grieg, Peer Gynt Suite No. 1, Morning. Czech National Symphony Orchestra, Musopen Kickstarter Project, public domain."
    },
    "mountain": {
@@ -29,7 +29,7 @@
     "swell_scene": "reveal",
     "until": 154.0,
     "then_file": "music/grieg-morning.m4a",
-    "volume_db": -5,
+    "volume_db": -7,
     "credit": "Grieg, In the Hall of the Mountain King, then Morning. Czech National Symphony Orchestra, Musopen Kickstarter Project, public domain."
    },
    "grieg-1919": {
@@ -100,34 +100,6 @@
     0.9
    ],
    [
-    "b:music",
-    [
-     [
-      "music1",
-      0.4
-     ],
-     [
-      "music2",
-      0.9
-     ]
-    ],
-    0.9
-   ],
-   [
-    "b:write",
-    [
-     [
-      "write1",
-      0.4
-     ],
-     [
-      "write2",
-      0.9
-     ]
-    ],
-    0.9
-   ],
-   [
     "b:hair",
     [
      [
@@ -136,11 +108,11 @@
      ],
      [
       "hair2",
-      0.9
+      1.7
      ],
      [
       "hair3",
-      0.35
+      0.45
      ]
     ],
     1.0
@@ -314,11 +286,11 @@
      ],
      [
       "hair2",
-      0.6
+      1.5
      ],
      [
       "hair3",
-      0.3
+      0.4
      ]
     ],
     0.8

@@ -83,7 +83,7 @@ if R is not None:
             f"if(lt(t,{R + 4:.2f}),{G:.3f},if(lt(t,{R + 7:.2f}),{G:.3f}-{G - 1:.3f}*(t-{R + 4:.2f})/3,1))))':eval=frame")
     key = f"volume='if(between(t,{R - 1.5:.2f},{R + 4:.2f}),0.8,1)':eval=frame"
 graph = (music + ";" + vo + f";[vo]asplit=2[vk][vo2];[vk]{key}[vo1];"
-         f"[mus][vo1]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=450:makeup=1,{lift}[duck]")
+         f"[mus][vo1]sidechaincompress=threshold=0.05:ratio=2.5:attack=70:release=1300:makeup=1,{lift}[duck]")
 sfx = os.path.join(film, f"out/sfx-{cut}.wav")
 if os.path.exists(sfx):
     ins += ["-i", sfx]
