@@ -22,8 +22,30 @@ a list of phrases, each `[text, speed, pause_after_s, gain]`:
 - Kokoro voices: `af_heart` (warm, default), `af_bella`, `bf_emma` (British), `am_michael`,
   `bm_george`. Generate the same line in two or three and pick by ear when you can.
 
-If it still sounds read, the next steps up are a voice model with emotion control
-(Chatterbox, open source) or a paid service (ElevenLabs), or a person reading the
+## Chatterbox: more feeling
+
+When Kokoro still sounds read, use `scripts/vo_cb.py` (open source, Resemble AI). It takes
+the same perf.json. Phrases with a pause of 0.25 s or more become separate takes joined
+by that silence; the rest are spoken as one sentence, which keeps the intonation whole.
+
+- `"strong": [keys]` marks the lines that carry the film (the turn, the payoff, the
+  close). They get more exaggeration and a lower cfg weight, which is slower and more
+  felt. Use it on five to eight lines, not all of them.
+- `"names": ["jumok"]` lists made-up words, so the Whisper check matches them loosely.
+- Every take is transcribed by Whisper and regenerated if a word is missing or added.
+  Read the "check these takes" list at the end: a number written as digits ("12") or a
+  spelling ("colors") is fine; a lost first word is not. Rephrase that line rather than
+  retrying forever (the Jumok film changed "Then your colours!" to "And then your
+  colors!" because "Then" kept disappearing).
+- **A voice of a type.** `REF=voice.wav` speaks in the timbre of a reference clip. Make
+  one with `scripts/ref_voice.py am_onyx ref.wav 0.89` (deep American; also `am_fenrir`,
+  warm, and `bm_george`, older British). It is synthetic, so no real person's voice is
+  used. If someone asks for a famous voice, offer this, never a clone of that person.
+- It is slow on CPU (about 12 s per second of speech; a 100 s film takes about 25 min).
+  Make a 10 s sample of three lines in two or three voices first and let the person pick.
+- After a new voice, rerun `timing.py`: the scene lengths come from the voice.
+
+If it still sounds read, use a paid service (ElevenLabs) or a person reading the
 script against the timing.
 
 ## Music
@@ -34,13 +56,37 @@ script against the timing.
   Orchestra, 1919.
 - Old recordings have hiss and rumble. `clean` in film.json runs a high-pass, low-pass
   and noise reduction before mixing. They will still sound old; say so.
+- Modern recordings are better: the Musopen Kickstarter Project (Czech National Symphony
+  Orchestra, public domain, archive.org item `musopen-dvd-in-lossless-flac-format`) has
+  Brahms, Beethoven, Grieg and more in lossless audio.
 - **Land the swell on the reveal.** Find where the recording builds (`swell_at`) and
-  `mix.py` offsets the music so that moment hits the reveal scene. After the climax it
-  cross-fades into a calm passage (`restart_at`) for the rest.
+  `mix.py` offsets the music so that moment hits the reveal scene. To find it, print a
+  loudness map, one character per second, and look for the climb to the loudest point:
+  `ffmpeg -i x.flac -af "aresample=8000,asetnsamples=8000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=x.rms" -f null -`
+  then refine to 0.1 s around it. If the swell comes too early in the recording to reach
+  back to the film's start, `loop_from` plays the opening and crosses back. After the
+  climax it can cross into a calm passage (`restart_at`) or another piece (`then_file`).
+- **Make it build.** The music rises by `lift_db` (default 4 dB) over the 7 s before the
+  reveal and ducks less under the voice while the reveal lands. Without this the voice
+  ducking flattens the swell and the reveal feels unannounced.
+- **Several versions.** Put each under `music.versions` in film.json with its own
+  `credit`, mix each with `mix.py <film> <cut> <version>`, and render the closing credits
+  per version with `MUSIC=<version>` (`FROM=<cta start>` renders only that scene, to splice).
+  The Jumok example has Brahms 1 (horn call on the logo, the default), Grieg's Morning,
+  In the Hall of the Mountain King (a build to a crash on the logo), and the 1919 Grieg.
+
+## Sound effects
+
+Faint pops, slides, a shutter and typing make the screen feel touched. The composition
+lists them in `window.sfxEvents(cut)` as `[time, kind, gain]`, timed from the same cues
+as the pictures: a pop when a card or window appears, a slide when a frame moves, a fall
+when windows leave, a swish into the reveal, a soft thump under a big number, a chime on
+a payout. `scripts/sfx.py` synthesises them (nothing to license) and `mix.py` adds them at
+-7 dB, well under the voice. Keep them sparse: one sound per visible event, never a bed.
 
 ## The mix
 
 `scripts/mix.py` places every voice line at scene start + cue time, ducks the music
-under the voice with a sidechain compressor, and normalises to -16 LUFS with
-true peak at -1.5 dB. That suits Instagram, TikTok and most players.
+under the voice with a sidechain compressor, adds the effects, and sets the mix to
+-16 LUFS with a limiter. That suits Instagram, TikTok and most players.
 Check: `ffmpeg -i out/audio-full.wav -af ebur128 -f null - 2>&1 | tail -12`.

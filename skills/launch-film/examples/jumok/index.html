@@ -111,6 +111,12 @@ body.render { background: var(--paper); }
 <script src="timing.js"></script>
 <script src="seq.js"></script>
 <script>
+const MUSIC_CREDIT = ({
+  brahms: 'Music: Brahms, Symphony No. 1, finale, Czech National Symphony Orchestra, Musopen, public domain.',
+  morning: 'Music: Grieg, Morning from Peer Gynt, Czech National Symphony Orchestra, Musopen, public domain.',
+  mountain: 'Music: Grieg, In the Hall of the Mountain King and Morning, Czech National Symphony Orchestra, Musopen, public domain.',
+})[new URLSearchParams(location.search).get('m') || 'brahms'];
+
 {
 const qs = new URLSearchParams(location.search);
 const RENDER = qs.has('f');
@@ -336,10 +342,10 @@ function make(id, C) {
       } else {
         drawPage(P, 3);
         P.lp.style.opacity = 1; P.lp.style.transform = `scale(${sc})`; P.lp.style.filter = 'none';
-        const t0 = C.lim2 ? cue('lim2') - .4 : cue('lim1') + 1.1;
-        const gaps = C.lim2 ? [0, cue('lim3') - cue('lim2'), cue('lim3') - cue('lim2') + .45, cue('lim3') - cue('lim2') + .9] : [0, .3, .6, .9];
-        const leave = cue('lim4') + .3;
-        const spots = V ? [[.2, .16], [.8, .16], [.2, .72], [.8, .72]] : [[.16, .26], [.84, .26], [.16, .68], [.84, .68]];
+        const t0 = C.lim2 ? cue('lim2') - .4 : C.lim1 ? cue('lim1') + 1.1 : .25;
+        const gaps = C.lim2 ? [0, cue('lim3') - cue('lim2'), cue('lim3') - cue('lim2') + .45, cue('lim3') - cue('lim2') + .9] : [0, .35, .7, 1.05];
+        const leave = C.lim4 ? cue('lim4') + Math.max(.3, C.lim4.dur - 1.3) : D - 1.6;
+        const spots = V ? [[.22, .17], [.78, .17], [.22, .66], [.78, .66]] : [[.16, .26], [.84, .26], [.16, .68], [.84, .68]];
         const paths = svg.querySelectorAll('path');
         wins.forEach((w, i) => {
           const bx = W / 2, by = cy - 330 * sc + (7 + 11 + 1.6 + 4.5 + 2.8 + 3.4 + 1.6 * 4 + 6.4 * i + 1.6 * i + 3.2) * 10 * sc;
@@ -349,7 +355,7 @@ function make(id, C) {
           const x = lerp(bx, tx, p), y = lerp(by, ty, p);
           w.style.left = x - 170 + 'px'; w.style.top = y - 110 + 'px';
           w.style.opacity = p * (1 - gone * .82);
-          w.style.transform = `scale(${lerp(.35, V ? .95 : 1.15, p)}) translateY(${gone * 1.5}rem)`;
+          w.style.transform = `scale(${lerp(.35, V ? 1.05 : 1.15, p)}) translateY(${gone * 1.5}rem)`;
           P.btns[i].style.opacity = 1 - gone * .7;
           paths[i].setAttribute('d', `M${bx} ${by} L${x} ${y}`);
           paths[i].style.opacity = p * (1 - gone) * .9;
@@ -458,7 +464,7 @@ function make(id, C) {
     const m = $(`<div style="display:flex;align-items:center;gap:2.6rem">${markSvg(V ? 9 : 10)}${wordSvg(V ? 7.4 : 8.4)}</div>`);
     const u = $(`<div class="serif" style="font-size:${V ? 9 : 11}rem;margin-top:5rem">jumok.co</div>`);
     const p = $(`<div class="label" style="margin-top:2.4rem;color:var(--ink)">30 days free, then £15 a month.</div>`);
-    const cr = $(`<div class="a label" style="bottom:${V ? 300 : 40}px;left:6%;right:6%;font-size:2.2rem;line-height:1.5">Archive pictures and film: Library of Congress and Wikimedia Commons, public domain. Photos: CC0.<br>Music: Grieg, Peer Gynt Suite, Columbia Symphony Orchestra, 1919, from the Library of Congress National Jukebox, public domain.</div>`);
+    const cr = $(`<div class="a label" style="bottom:${V ? 300 : 40}px;left:6%;right:6%;font-size:2.2rem;line-height:1.5">Archive pictures and film: Library of Congress and Wikimedia Commons, public domain. Photos: CC0.<br>${MUSIC_CREDIT}</div>`);
     s.append(m, u, p, cr);
     return { s, draw(lt) {
       show(m, lt, .3, { dur: 1 }); show(u, lt, .9, { dur: .9 }); show(p, lt, 1.4, { dur: .9 });
@@ -498,6 +504,46 @@ function fitStage() {
   stage.style.transform = `translate(${(innerWidth - W * k) / 2}px, ${Math.max(8, (innerHeight - 76 - H * k) / 2)}px) scale(${k})`;
 }
 const decodeAll = () => Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+// Faint sound effects, timed from the same cues the pictures use: [time, kind, gain].
+window.sfxEvents = (cut) => {
+  const ev = [], add = (t, k, g = 1) => ev.push([+t.toFixed(3), k, g]);
+  for (const sc of TIMING[cut]) {
+    const s = sc.s, D = sc.d, C = sc.cues, cue = (k, f = 0) => (C[k] ? C[k].at : f), id = sc.id;
+    if (id.startsWith('b:')) {
+      const k = id.slice(2), second = Object.keys(C)[1], swap = C[second].at - .45, tap = C[second].at + .35;
+      add(s + swap, 'slide', .9);
+      add(s + swap + (V ? .6 : .3), 'pop', .8);
+      if (k === 'photo') add(s + tap, 'shutter');
+      if (k === 'film' || k === 'music') add(s + tap - (k === 'film' ? 1 : 1.2) + .1, 'tick', .8);
+      if (k === 'write') {
+        for (let t = tap - 1.6, i = 0; t < tap + .2; t += .075 + (i++ % 3) * .02) add(s + t, 'key', .55);
+        add(s + tap + .3, 'click'); add(s + tap + .58, 'pop');
+      }
+    } else if (id === 'incumbent') {
+      add(s + .15, 'tick', .7);
+      [cue('inc2', D * .36), cue('inc3', D * .52), cue('inc4', D * .68)].forEach((t) => add(s + t - .25, 'pop', .85));
+    } else if (id === 'limit') {
+      const t0 = C.lim2 ? cue('lim2') - .4 : C.lim1 ? cue('lim1') + 1.1 : .25;
+      const gaps = C.lim2 ? [0, cue('lim3') - cue('lim2'), cue('lim3') - cue('lim2') + .45, cue('lim3') - cue('lim2') + .9] : [0, .35, .7, 1.05];
+      gaps.forEach((g) => add(s + t0 + g + .12, 'pop', .9));
+      const leave = C.lim4 ? cue('lim4') + Math.max(.3, C.lim4.dur - 1.3) : D - 1.6;
+      add(s + leave, 'fall', .9);
+    } else if (id === 'reveal') {
+      add(s + .05, 'swish', .8);
+    } else if (id === 'outcome') {
+      const ok = C.out_f ? 'out_f' : 'out_s', o = cue(ok), od = C[ok].dur;
+      for (let i = 0; i < 4; i++) { add(s + .25 + i * .25, 'tick', .6); add(s + o + i * (od / 4) * .95 + .05, 'pop', .85); }
+      if (C.pay) add(s + cue('pay') + .35, 'chime', .8);
+    } else if (id === 'restraint') {
+      add(s + cue('rest3') - .5 + .4, 'thump', .9);
+    } else if (id === 'museum') {
+      add(s + .2, 'drift', .8);
+    } else if (id === 'cta') {
+      add(s + .3, 'tick', .6);
+    }
+  }
+  return ev;
+};
 window.durations = Object.fromEntries(Object.entries(TIMING).map(([k, v]) => [k, v.reduce((a, s) => a + s.d, 0)]));
 window.render = (t) => render(t);
 window.ready = document.fonts.ready.then(() => { build(); return decodeAll(); }).then(() => render(0));

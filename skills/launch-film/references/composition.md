@@ -43,3 +43,11 @@ the incoming one starts at 40%, so two busy frames are never on screen at once.
 Render stills at every scene start, every cue and every transition midpoint, in both
 formats, and look at each. Common faults: text behind a picture, a caption over a
 plaque, a mock-up running off the edge in 16:9, a double exposure at a scene change.
+
+## Sound effect cues and credits
+
+- `window.sfxEvents(cut)` returns `[[time_s, kind, gain], ...]` for `scripts/sfx.py`.
+  Compute times from the same cues and constants the scenes use, so a sound can never
+  drift from its picture. Kinds: pop, tick, key, click, shutter, slide, fall, swish,
+  drift, chime, thump.
+- The page reads `?m=<music version>` so the closing credit names the right recording.

@@ -14,6 +14,10 @@ material. If you want a 20-second launch video, use brag.
 ## Tools
 
 - Kokoro TTS (hexgrad/Kokoro-82M, Apache 2.0), run through kokoro-onnx by thewh1teagle (MIT).
+- Chatterbox TTS by Resemble AI (MIT), for the more expressive voice. Every take is checked
+  with OpenAI Whisper (base.en, MIT) through Hugging Face Transformers (Apache 2.0).
+- The Jumok narrator is synthetic: Chatterbox speaking in the timbre of Kokoro's `am_onyx`
+  voice lowered two semitones. No real person's voice was cloned.
 - ffmpeg, Playwright and Chromium.
 
 ## Style reference
@@ -45,6 +49,15 @@ CC0, Wikimedia Commons:
 The store, names and orders shown are made up.
 
 ## The Jumok example: music
+
+Czech National Symphony Orchestra, Musopen Kickstarter Project, released into the public
+domain by Musopen (archive.org item `musopen-dvd-in-lossless-flac-format`):
+
+- Johannes Brahms, Symphony No. 1 in C minor, Op. 68, IV (excerpt from 0:40 to 2:50).
+- Edvard Grieg, *Peer Gynt* Suite No. 1, Op. 46, I. Morning.
+- Edvard Grieg, *Peer Gynt* Suite No. 1, Op. 46, IV. In the Hall of the Mountain King.
+
+Also:
 
 Edvard Grieg, *Peer Gynt* Suite No. 1, "Morning", Columbia Symphony Orchestra, 1919.
 Library of Congress National Jukebox (jukebox-751483). Composition and recording are in

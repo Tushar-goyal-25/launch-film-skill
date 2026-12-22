@@ -22,11 +22,15 @@ Ask in one go, then work without stopping:
    then-versus-now claim the product settles.
 2. **Length.** Short (about 60 s), full (90 to 110 s), or both.
 3. **Format.** 9:16, 16:9, or both.
-4. **Voice.** Generated voice (Kokoro, free), a recorded voice they will supply, or
-   captions only.
-5. **Music.** A public-domain recording (default) or a track they own.
+4. **Voice.** Generated: Kokoro (fast, flatter) or Chatterbox (slower, more feeling,
+   can take a timbre such as a deep older narrator from `ref_voice.py`). Or a recorded
+   voice they will supply, or captions only. If they name a famous voice, offer a
+   synthetic voice in that style; never clone a real person without their consent.
+5. **Music.** A public-domain recording (default) or a track they own. Offer two or
+   three versions; the swell must land on the reveal.
 
-Run `setup.sh` once (Kokoro voice, Python env). Needs ffmpeg and Node with Playwright.
+Run `setup.sh` once (Kokoro voice, Python env), or `setup.sh --chatterbox` for the
+Chatterbox voice too (about 3 GB). Needs ffmpeg and Node with Playwright.
 
 ## The steps
 
@@ -34,14 +38,18 @@ Run `setup.sh` once (Kokoro voice, Python env). Needs ffmpeg and Node with Playw
 2. **Pictures.** Find archive pictures and film for every "then" beat, check
    rights, and prepare them. Read `references/archive.md`.
 3. **Voice.** Write `vo/perf.json` as a performance, not a transcript, and run
-   `scripts/vo_perf.py <film>`. Read `references/sound.md`.
+   `scripts/vo_perf.py <film>` (Kokoro) or `scripts/vo_cb.py <film>` (Chatterbox, every
+   take checked by Whisper). Send the person a short sample first when the voice is new.
+   Read `references/sound.md`.
 4. **Timing.** List scenes and cues in `film.json` and run `scripts/timing.py <film>`.
    Scene lengths come from the voice, never the other way round.
 5. **Composition.** Build `index.html` with `render(t)`. Start from the example and
    replace the content. Read `references/composition.md`.
 6. **Check stills** before any video: `node scripts/render.cjs <film> vertical full stills 2,8,15,...`
    at every scene change and every cue. Look at each one.
-7. **Mix.** `scripts/mix.py <film> <cut>`.
+7. **Sound.** `render.cjs <film> vertical <cut> sfx > out/sfx-<cut>.json`, then
+   `scripts/sfx.py out/sfx-<cut>.json <seconds> <film>/out/sfx-<cut>.wav` for the faint
+   pops and slides, then `scripts/mix.py <film> <cut> [version]` for each music version.
 8. **Render and finish.** `render.cjs <film> <fmt> <cut> video`, then
    `finish.sh <film> <fmt> <cut>` (bakes the poster over frame 0 and adds sound).
    Four renders can run in parallel.

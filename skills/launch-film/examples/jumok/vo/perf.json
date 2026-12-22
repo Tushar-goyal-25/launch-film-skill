@@ -213,7 +213,7 @@
   ],
   "inc4": [
    [
-    "Then your colours!",
+    "And then your colors!",
     0.94,
     0,
     1.0
@@ -407,9 +407,23 @@
   ]
  },
  "subs": {
-  "inc4": "Then your colours.",
+  "inc4": "And then your colours!",
   "reveal": "Jumok. One link that is the shop.",
   "rest1": "All of it handled.",
   "rest2": "None of it taken."
- }
+ },
+ "strong": [
+  "pivot",
+  "lim4",
+  "until",
+  "reveal",
+  "museum2",
+  "cta",
+  "hair2",
+  "rest2"
+ ],
+ "names": [
+  "jumok"
+ ],
+ "chatterbox_ref": "ref_voice.py am_onyx (deep American, pitch 0.89)"
 }
