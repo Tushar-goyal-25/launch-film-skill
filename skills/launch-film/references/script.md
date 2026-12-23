@@ -85,3 +85,27 @@ so the picture is evidence, not decoration:
 
 The "now" half is a phone doing the same thing in a second: a camera shutter, a
 recording timer, a voice memo, a post being typed.
+
+## Sell, don't just tell
+
+A launch film should leave the right viewer sure they want an account. Do it
+honestly, with the instincts of a good salesperson:
+
+- **Make the loss a person.** Not "people drop off", but "the person who wanted
+  to pay you gives up". The viewer should feel it is their sale.
+- **Show it working after the reveal, not before.** The product's main action
+  (tap, pick, pay) belongs after the product is named, inside the product, so
+  the viewer sees where it happens. Answer the earlier pain in the same words
+  ("a checkout over here, a calendar over there" → "the calendar and the
+  checkout come built in").
+- **One wry jab at the old way** lands better than a list of flaws ("Then, big
+  day, you got to pick your colours.").
+- **Close on a true reason to act now.** Names or handles are first come, first
+  served, so "Grab your name before someone else does" is honest. Never invent
+  scarcity, social proof, numbers or results.
+- **Check every claim against the product.** If payment happens on a hosted
+  checkout page, do not say "without leaving your page". If payouts run on a
+  schedule, say "lands in your bank", not "straight to your bank".
+- **Bolder, not plainer.** A humanise pass removes AI patterns; it must not sand
+  the lines down to flat statements. If the owner says the lines feel simple,
+  add attitude, not adjectives.

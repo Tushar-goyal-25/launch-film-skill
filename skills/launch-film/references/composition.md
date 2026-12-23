@@ -100,3 +100,10 @@ A shorter cut must not keep a scene's visual steps and drop the lines that name 
 The Jumok reel first kept the link-in-bio page growing (list, page, colours) and the
 checkout and calendar cards popping out, but only said one line over each; viewers
 noticed at once. Either keep all of a scene's lines or cut the scene's steps with them.
+
+## No frames around pictures
+
+Archive photos, film frames and product captures sit on the page as plain
+prints: a thin white border and a soft shadow at most. No dark gallery frames,
+no thick mats, no phone bezels. Viewers read a black frame as a mistake ("what
+is the black thing on the picture?").

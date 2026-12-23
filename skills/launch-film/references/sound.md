@@ -120,3 +120,21 @@ a payout. `scripts/sfx.py` synthesises them (nothing to license) and `mix.py` ad
 under the voice with a sidechain compressor, adds the effects, and sets the mix to
 -16 LUFS with a limiter. That suits Instagram, TikTok and most players.
 Check: `ffmpeg -i out/audio-full.wav -af ebur128 -f null - 2>&1 | tail -12`.
+
+## Direct every line, and leave room
+
+- **Give every line a direction tag**, not only the joke: `[warm, unhurried]`,
+  `[storyteller]`, `[wry]`, `[firm]`, `[quieter]`, `[softly]` before the turn,
+  `[confident, warm]` on the reveal, `[a small smile]` on the closing callback.
+  Undirected lines come out evenly read, which owners hear as "simple".
+- **A deadpan line needs three things the tag alone does not give:** a real
+  pause before it (put it in the timing, about 0.8 s, not in the voice), a
+  flat pitch, and no lift at the end. Measure it: the joke line's pitch should
+  move less than the setup line's. Record three reads and let the owner pick by
+  ear; take reads from different takes if that is what sounds best.
+- **Record two full takes** (stability 0.5 and 0.0) and let the owner choose.
+  Mixing lines across takes of the same voice is fine.
+- **Leave air.** Owners hear a Reel as rushed long before it feels slow to you.
+  About half a second between lines in a scene and a full second or more
+  between scenes. Expect a directed, unhurried 24-line script to run 75 to 80 s;
+  if it must be shorter, cut a line, never the pauses.
