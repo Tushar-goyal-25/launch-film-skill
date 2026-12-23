@@ -39,6 +39,8 @@ body.render { background: var(--paper); }
 
 .frame { position: absolute; background: #FFFFFF; border: 1rem solid #2A2826; padding: 2.2rem; box-shadow: 0 3rem 5rem -3.2rem rgba(27,26,24,.55); }
 .frame .in { position: relative; width: 100%; height: 100%; overflow: hidden; background: #EDEAE4; }
+.frame.phone { border: 1.2rem solid #1B1A18; padding: 0; background: #1B1A18; border-radius: 2.6rem; box-shadow: 0 3rem 6rem -3rem rgba(27,26,24,.5); }
+.frame.phone .in { border-radius: 1.2rem; }   /* the card's own corner: whole card shown, nothing clipped */
 .frame .in > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
 .plaque { position: absolute; font-family: ISans, system-ui, sans-serif; color: var(--ink); text-align: center; }
 .plaque b { display: block; font-weight: 600; font-size: 2.8rem; letter-spacing: -0.005em; }
@@ -201,8 +203,8 @@ function punch(t) {           // a small zoom on strong beats, gone in about hal
 // cut times (scene time) for n shots across [a, b] of a scene starting at S, each snapped to a nearby beat
 const cutsFor = (S, a, b, n) => Array.from({ length: n }, (_, i) => (i === 0 ? a : Math.max(a + .3 * i, snap(S + a + (b - a) * i / n) - S)));
 // A frame that cuts between moving clips; each shot gets its own slow push and drift.
-function montagePiece(root, shots, ar, plaque = true) {
-  const f = $(`<div class="frame"><div class="in"></div></div>`);
+function montagePiece(root, shots, ar, plaque = true, phone = false) {
+  const f = $(`<div class="frame${phone ? ' phone' : ''}"><div class="in"></div></div>`);
   const pl = $(`<div class="plaque"><b></b><span></span></div>`);
   const inn = f.firstElementChild;
   const sets = {};
@@ -212,7 +214,7 @@ function montagePiece(root, shots, ar, plaque = true) {
   return {
     f, pl,
     place(cx, cy, ih, k = 1, op = 1) {
-      const iw = ih * ar, pad = 32, fw = iw + pad * 2, fh = ih + pad * 2;
+      const iw = ih * ar, pad = phone ? 12 : 32, fw = iw + pad * 2, fh = ih + pad * 2;
       f.style.width = fw + 'px'; f.style.height = fh + 'px';
       f.style.left = cx - fw / 2 + 'px'; f.style.top = cy - fh / 2 + 'px';
       f.style.transform = `scale(${k})`; f.style.opacity = op;
@@ -227,7 +229,7 @@ function montagePiece(root, shots, ar, plaque = true) {
       if (shown && shown !== el) shown.style.opacity = 0;
       el.style.opacity = 1; shown = el;
       const p = clamp(st / 1.4), dir = c % 2 ? 1 : -1;
-      el.style.transform = sh.calm ? `scale(${1 + .04 * eo(p)})` : `scale(${1.06 + .1 * eo(p)}) translate(${dir * lerp(-1.6, 1.6, p)}%, ${lerp(1, -1, p)}%)`;
+      el.style.transform = sh.calm ? 'none' : `scale(${1.06 + .1 * eo(p)}) translate(${dir * lerp(-1.6, 1.6, p)}%, ${lerp(1, -1, p)}%)`;
       if (c !== cur) { cur = c; pl.firstElementChild.textContent = sh.title || ''; pl.lastElementChild.textContent = sh.sub || ''; }
     },
   };
@@ -311,10 +313,15 @@ function make(id, C, SC) {
   }
   if (id === 'open') {
     const s = sceneEl();
-    // one subject only: the busts forming in The Sculptor's Nightmare, cut on the music
-    const SC1 = { title: 'The Sculptor’s Nightmare', sub: 'American Mutoscope & Biograph, 1908' };
-    const MADE = [['m_sculpt', 0], ['m_busts', 0], ['m_sculpt', 18], ['m_busts', 22], ['m_sculpt', 36], ['m_busts', 44]].map(([seq, from]) => ({ seq, from, ...SC1 }));
-    const n = Math.max(2, Math.min(MADE.length, Math.round((SC.d - .3) / .9)));
+    const SCU = { title: 'The Sculptor’s Nightmare', sub: 'American Mutoscope & Biograph, 1908' },
+      DRW = { title: 'The Enchanted Drawing', sub: 'J. Stuart Blackton for Edison, 1900' },
+      BAK = { title: 'Fun in a Bakery Shop', sub: 'Thomas A. Edison, Inc., 1902' },
+      ART2 = { title: 'The Artist’s Dilemma', sub: 'Thomas A. Edison, Inc., 1901' };
+    const MADE = [
+      { seq: 'm_sculpt', ...SCU }, { seq: 'draw', from: 20, ...DRW }, { seq: 'm_bake2', ...BAK }, { seq: 'm_paint', ...ART2 },
+      { seq: 'm_busts', ...SCU }, { seq: 'm_bake', ...BAK }, { seq: 'draw', from: 70, ...DRW }, { seq: 'm_sculpt', from: 30, ...SCU },
+    ];
+    const n = Math.max(3, Math.min(MADE.length, Math.round((SC.d - .3) / .62)));
     const shots = MADE.slice(0, n), cuts = cutsFor(SC.s, 0, SC.d - .3, n);
     const A = montagePiece(s, shots, 4 / 3);
     const big = C.thesis ? $(`<div class="a serif cap" style="left:0;right:0;text-align:center">Making things got easier.</div>`) : null;
@@ -361,10 +368,13 @@ function make(id, C, SC) {
   }
   if (id === 'pivot') {
     const s = sceneEl();
-    // one subject only: the fish market
-    const FM = { title: 'Fish market, New York', sub: 'American Mutoscope & Biograph, 1903' };
-    const SELL = [['m_market', 0], ['m_market2', 0], ['m_market', 20], ['m_market2', 22]].map(([seq, from]) => ({ seq, from, ...FM }));
-    const n = Math.max(2, Math.min(SELL.length, Math.round((SC.d - .3) / 1.0)));
+    const FM = { title: 'Fish market, New York', sub: 'American Mutoscope & Biograph, 1903' },
+      SH = { title: 'A shoe shop', sub: 'Thomas A. Edison, Inc., 1903' };
+    const SELL = [
+      { seq: 'm_market', ...FM }, { seq: 'm_shoes', ...SH }, { seq: 'm_market2', ...FM },
+      { seq: 'm_shoes', from: 22, ...SH }, { seq: 'm_market', from: 22, ...FM }, { seq: 'm_market2', from: 22, ...FM },
+    ];
+    const n = Math.max(3, Math.min(SELL.length, Math.round((SC.d - .3) / .8)));
     const shots = SELL.slice(0, n), cuts = cutsFor(SC.s, 0, SC.d - .3, n);
     const A = montagePiece(s, shots, 4 / 3);
     const t = $(`<div class="a serif" style="left:0;right:0;text-align:center">Selling them <span class="it">didn’t.</span></div>`); s.appendChild(t);
@@ -427,10 +437,10 @@ function make(id, C, SC) {
     const c = $(`<div class="serif cap" style="margin-top:5rem">One link that <span class="it">is</span> the shop.</div>`);
     blk.append(m, w, c); s.appendChild(blk);
     const at = cue('reveal'), shopAt = at + 1.7;
-    const LOOKS = [5, 35, 65, 95, 20, 50].map((i) => ({ seq: 'm_store', still: i, calm: true }));
+    const LOOKS = [6, 36, 66, 96].map((i) => ({ seq: 'm_store', still: i, calm: true }));   // settled looks, not mid-switch
     const nl = Math.max(2, Math.min(LOOKS.length, Math.round((SC.d - shopAt) / .55)));
     const cuts = cutsFor(SC.s, shopAt, SC.d, nl);
-    const P = montagePiece(s, LOOKS.slice(0, nl), 536 / 862, false);
+    const P = montagePiece(s, LOOKS.slice(0, nl), 534 / 833, false, true);
     return { s, draw(lt, D) {
       const p = eo(seg(lt, .05, 1.0));
       m.style.opacity = p; m.style.transform = `rotate(${(1 - p) * -60}deg) scale(${lerp(.7, 1, p)})`;

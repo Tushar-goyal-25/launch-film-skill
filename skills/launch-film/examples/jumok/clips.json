@@ -32,11 +32,42 @@
   "start": 0.0,
   "dur": 8.5,
   "fps": 15,
-  "crop": "crop=536:862:521:138",
-  "note": "Jumok's own screen recording of the store editor; the crop is the phone preview."
+  "crop": "crop=534:833:522:138",
+  "note": "Jumok's own screen recording of the store editor. The crop is the whole preview card, edge to edge; the page draws it with the card's own corner radius so nothing is clipped."
  },
  "_credits": {
   "00052537": "The Sculptor's Nightmare, American Mutoscope & Biograph, 1908. Library of Congress, public domain.",
-  "01194385": "New York City 'Ghetto' Fish Market, American Mutoscope & Biograph, 1903. Library of Congress, public domain."
+  "01194385": "New York City 'Ghetto' Fish Market, American Mutoscope & Biograph, 1903. Library of Congress, public domain.",
+  "00144821": "Fun in a Bakery Shop, Thomas A. Edison, Inc., 1902. Library of Congress, public domain.",
+  "02050269": "The Artist's Dilemma, Thomas A. Edison, Inc., 1901. Library of Congress, public domain.",
+  "00064190": "The Gay Shoe Clerk, Thomas A. Edison, Inc., 1903. Library of Congress, public domain."
+ },
+ "m_bake": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00144821/00144821.mp4",
+  "start": 35.0,
+  "dur": 3.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_bake2": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00144821/00144821.mp4",
+  "start": 54.0,
+  "dur": 3.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_paint": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02050269/02050269.mp4",
+  "start": 33.0,
+  "dur": 3.0,
+  "fps": 15,
+  "crop": "auto"
+ },
+ "m_shoes": {
+  "src": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00064190/00064190.mp4",
+  "start": 15.5,
+  "dur": 3.0,
+  "fps": 15,
+  "crop": "auto"
  }
 }
