@@ -39,8 +39,10 @@ body.render { background: var(--paper); }
 
 .frame { position: absolute; background: #FFFFFF; border: 1rem solid #2A2826; padding: 2.2rem; box-shadow: 0 3rem 5rem -3.2rem rgba(27,26,24,.55); }
 .frame .in { position: relative; width: 100%; height: 100%; overflow: hidden; background: #EDEAE4; }
-.frame.phone { border: 1.2rem solid #1B1A18; padding: 0; background: #1B1A18; border-radius: 2.6rem; box-shadow: 0 3rem 6rem -3rem rgba(27,26,24,.5); }
-.frame.phone .in { border-radius: 1.2rem; }   /* the card's own corner: whole card shown, nothing clipped */
+.frame.phone, .shot { border: 0; padding: 0; background: none; border-radius: 1.6rem; box-shadow: 0 0 0 1px rgba(27,26,24,.07), 0 3rem 6rem -3rem rgba(27,26,24,.45); }
+.shot { position: absolute; overflow: hidden; }
+.shot > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.frame.phone .in { border-radius: 1.6rem; }   /* whole card shown, nothing clipped */
 .frame .in > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
 .plaque { position: absolute; font-family: ISans, system-ui, sans-serif; color: var(--ink); text-align: center; }
 .plaque b { display: block; font-weight: 600; font-size: 2.8rem; letter-spacing: -0.005em; }
@@ -214,7 +216,7 @@ function montagePiece(root, shots, ar, plaque = true, phone = false) {
   return {
     f, pl,
     place(cx, cy, ih, k = 1, op = 1) {
-      const iw = ih * ar, pad = phone ? 12 : 32, fw = iw + pad * 2, fh = ih + pad * 2;
+      const iw = ih * ar, pad = phone ? 0 : 32, fw = iw + pad * 2, fh = ih + pad * 2;
       f.style.width = fw + 'px'; f.style.height = fh + 'px';
       f.style.left = cx - fw / 2 + 'px'; f.style.top = cy - fh / 2 + 'px';
       f.style.transform = `scale(${k})`; f.style.opacity = op;
@@ -515,7 +517,9 @@ function make(id, C, SC) {
     const frames = items.map(([src, lab], i) => {
       const x = gx + (i % cols) * (fw + gap), y = gy + Math.floor(i / cols) * (fh + 120);
       world.appendChild($(`<div class="light" style="left:${x - fw * .5}px;top:${y - fh * .55}px;width:${fw * 2}px;height:${fh * 1.4}px"></div>`));
-      world.appendChild($(`<div class="frame" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px;padding:1.8rem;border-width:.8rem"><div class="in"><img src="${src}" alt="" style="${i === items.length - 1 ? 'object-position:50% 0' : ''}"></div></div>`));
+      world.appendChild(i === items.length - 1
+        ? $(`<div class="shot" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px"><img src="${src}" alt=""></div>`)
+        : $(`<div class="frame" style="left:${x}px;top:${y}px;width:${fw}px;height:${fh}px;padding:1.8rem;border-width:.8rem"><div class="in"><img src="${src}" alt=""></div></div>`));
       world.appendChild($(`<div class="plaque" style="left:${x - 30}px;top:${y + fh + 20}px;width:${fw + 60}px"><span style="font-size:2.4rem">${lab}</span></div>`));
       return { x, y };
     });

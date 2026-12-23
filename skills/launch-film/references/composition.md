@@ -74,6 +74,11 @@ loud:
    card's colour starts), and give the screen the card's own corner radius. A tighter
    crop or a phone-sized radius clips the corners and the page's text. Pick looks where
    the template has finished switching, and don't zoom the UI.
+6. **The product goes unframed.** Archive pictures hang in black gallery frames; the
+   product never does, and gets no black phone bezel either: just the page, rounded,
+   with a hairline and a soft shadow. A black frame on the app "looks bad", and the
+   frame's mat also shrinks the picture box. Size the box so the screenshot ends in an
+   empty band of the page (measure the bands), never mid-sentence.
 
 ## Checking
 
