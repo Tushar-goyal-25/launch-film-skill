@@ -101,9 +101,21 @@ The Jumok reel first kept the link-in-bio page growing (list, page, colours) and
 checkout and calendar cards popping out, but only said one line over each; viewers
 noticed at once. Either keep all of a scene's lines or cut the scene's steps with them.
 
-## No frames around pictures
+## Footage fills the screen
 
-Archive photos, film frames and product captures sit on the page as plain
-prints: a thin white border and a soft shadow at most. No dark gallery frames,
-no thick mats, no phone bezels. Viewers read a black frame as a mistake ("what
-is the black thing on the picture?").
+Archive film and photos are not exhibits on a page. Give them the whole frame:
+
+- **Montages run full-bleed**, edge to edge, with a soft dark scrim at the top
+  and bottom so white captions and subtitles read over any picture. The credit
+  (title, maker, year) sits small in a corner, white.
+- **Then and now is a split screen.** The old picture fills the screen first,
+  then gives up half of it (top half in vertical, left half in landscape) as
+  today's version slides into the other half. Credits sit by the seam.
+- **Grids go edge to edge** with hairline gaps (about 8 px): the outcome tiles
+  and the closing wall of pictures fill the width, text goes in the space below.
+- **Subtitles turn white** with a soft shadow over footage, and stay ink on the
+  paper scenes.
+- **No frames of any kind**: no dark gallery frames, no white mats, no phone
+  bezels. Viewers read a frame as a mistake ("what is the black thing on the
+  picture?") and a small framed picture as wasted screen. The product UI (a
+  store page, a checkout sheet) is the one thing that stays a card on paper.
